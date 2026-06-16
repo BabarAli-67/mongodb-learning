@@ -2,6 +2,7 @@ require("dotenv").config({ quiet: true });
 
 const express = require("express");
 const connectDB = require("./db");
+require("./models/User");
 const taskRoutes = require("./routes/taskRoutes");
 
 const app = express();

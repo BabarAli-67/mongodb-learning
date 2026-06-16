@@ -1,15 +1,22 @@
 const mongoose = require("mongoose");
 
+const { Schema } = mongoose;
+
 const taskSchema = new mongoose.Schema(
   {
     title: {
       type: String,
       required: [true, "Task title is required"],
-      unique: [true, "A task with this title already exists"],
       trim: true,
       minlength: [1, "Task title cannot be empty"],
       maxlength: [100, "Task title cannot exceed 100 characters"],
       cast: false,
+    },
+    owner: {
+      type: Schema.Types.ObjectId,
+      ref: "User",
+      required: [true, "Task owner is required"],
+      index: true,
     },
     description: {
       type: String,
@@ -39,6 +46,8 @@ const taskSchema = new mongoose.Schema(
     strict: "throw",
   }
 );
+
+taskSchema.index({ owner: 1, title: 1 }, { unique: true });
 
 const Task = mongoose.model("Task", taskSchema);
 
