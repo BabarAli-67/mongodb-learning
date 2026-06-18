@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "server": "node server.js"
+    "server": "node server.js",
+    "seed:performance": "node scripts/seedPerformanceData.js",
+    "benchmark:index": "node scripts/indexBenchmark.js"
   },
   "keywords": [],
   "author": "Babar Ali",

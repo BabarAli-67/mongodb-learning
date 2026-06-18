@@ -16,7 +16,6 @@ const taskSchema = new mongoose.Schema(
       type: Schema.Types.ObjectId,
       ref: "User",
       required: [true, "Task owner is required"],
-      index: true,
     },
     description: {
       type: String,
@@ -44,10 +43,13 @@ const taskSchema = new mongoose.Schema(
   },
   {
     strict: "throw",
+    timestamps: true,
   }
 );
 
 taskSchema.index({ owner: 1, title: 1 }, { unique: true });
+taskSchema.index({ status: 1 });
+taskSchema.index({ owner: 1, createdAt: -1 });
 
 const Task = mongoose.model("Task", taskSchema);
 
