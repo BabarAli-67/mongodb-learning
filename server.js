@@ -1,8 +1,10 @@
-require("dotenv").config();
+require("dotenv").config({ quiet: true });
 
 const express = require("express");
 const connectDB = require("./db");
+require("./models/User");
 const taskRoutes = require("./routes/taskRoutes");
+const analyticsRoutes = require("./routes/analyticsRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -14,6 +16,7 @@ app.get("/", function (req, res) {
 });
 
 app.use("/api/tasks", taskRoutes);
+app.use("/api/analytics", analyticsRoutes);
 
 async function startServer() {
   await connectDB();
